@@ -26,21 +26,27 @@ function delete_AddThis_cookies() {
 function handle_GA_script(string $global_cookie) {
 	$cookie = $_COOKIE[$global_cookie];
     $clean_cookie = preg_replace('/\\\\/', '', $cookie);
-    $cookies_policy_to_obj = json_decode( $clean_cookie );
-    if(property_exists($cookies_policy_to_obj, 'usage') && $cookies_policy_to_obj->usage == true) {
+    $cookie_preferences_to_obj = json_decode( $clean_cookie );
+	if(!$cookie_preferences_to_obj) {
+		return;
+	}
+    if(property_exists($cookie_preferences_to_obj, 'usage') && $cookie_preferences_to_obj->usage == true) {
         include 'gtm-script.php';
     }			
 }
 
 // Remove cookies if available when coming from Latin
 function remove_cookies_on_page_load() {
-	$global_cookie = 'cookies_policy';
+	$global_cookie = 'cookie_preferences';
 
 	if(isset($_COOKIE[$global_cookie])) {
         $cookie = $_COOKIE[$global_cookie];
         $clean_cookie = preg_replace('/\\\\/', '', $cookie);
-        $cookies_policy_to_obj = json_decode( $clean_cookie );
-        if(property_exists($cookies_policy_to_obj, 'usage') && $cookies_policy_to_obj->usage == false) {
+        $cookie_preferences_to_obj = json_decode( $clean_cookie );
+		if(!$cookie_preferences_to_obj) {
+			return;
+		}
+        if(property_exists($cookie_preferences_to_obj, 'usage') && $cookie_preferences_to_obj->usage == false) {
             add_action( 'init', 'delete_GA_cookies' );
         }
     }
