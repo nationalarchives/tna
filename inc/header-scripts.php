@@ -30,7 +30,7 @@
 <![endif]-->
 <?php      
     if (function_exists('handle_GA_script')) {
-        handle_GA_script('cookies_policy');
+        handle_GA_script('cookie_preferences');
     }  
 ?>
 <!-- iOS viewport fix -->
