@@ -27,6 +27,9 @@ function handle_GA_script(string $global_cookie) {
 	$cookie = $_COOKIE[$global_cookie];
     $clean_cookie = preg_replace('/\\\\/', '', $cookie);
     $cookies_policy_to_obj = json_decode( $clean_cookie );
+	if(!$cookies_policy_to_obj) {
+		return;
+	}
     if(property_exists($cookies_policy_to_obj, 'usage') && $cookies_policy_to_obj->usage == true) {
         include 'gtm-script.php';
     }			
