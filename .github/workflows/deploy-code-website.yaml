@@ -34,7 +34,7 @@ jobs:
       branch: "${{ inputs.branch }}"
       github-environment: "dev-deploy"
     secrets:
-      AWS_ROLE_ARN: "arn:aws:iam::846769538626:role/codedeploy-web-service-role"
+      AWS_ROLE_ARN: "arn:aws:iam::846769538626:role/s-devops-website-deploy-role"
   deployment-run-staging:
     if: ${{ inputs.deploy-environment  == 'staging' }}
     uses: nationalarchives/ds-github-actions/.github/workflows/website-theme-deploy.yml@main
