@@ -34,7 +34,7 @@ jobs:
       branch: "${{ inputs.branch }}"
       github-environment: "dev-deploy"
     secrets:
-      AWS_ROLE_ARN: ${{ secrets.AWS_WEBSITE_ROLE_ARN_DEV }}
+      AWS_ROLE_ARN: "arn:aws:iam::846769538626:role/codedeploy-web-service-role"
   deployment-run-staging:
     if: ${{ inputs.deploy-environment  == 'staging' }}
     uses: nationalarchives/ds-github-actions/.github/workflows/website-theme-deploy.yml@main
@@ -45,7 +45,7 @@ jobs:
       branch: "${{ inputs.branch }}"
       github-environment: "staging-deploy"
     secrets:
-      AWS_ROLE_ARN: ${{ secrets.AWS_WEBSITE_ROLE_ARN_STAGING }}
+      AWS_ROLE_ARN: "arn:aws:iam::337670467269:role/codedeploy-web-service-role"
   deployment-run-live:
     if: ${{ inputs.deploy-environment  == 'live' }}
     uses: nationalarchives/ds-github-actions/.github/workflows/website-theme-deploy.yml@main
@@ -56,5 +56,5 @@ jobs:
       branch: "${{ inputs.branch }}"
       github-environment: "live-deploy"
     secrets:
-      AWS_ROLE_ARN: ${{ secrets.AWS_WEBSITE_ROLE_ARN_LIVE }}
+      AWS_ROLE_ARN: "arn:aws:iam::968803923593:role/codedeploy-web-service-role"
 ...
